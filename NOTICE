@@ -1,0 +1,12 @@
+Factory Workbench
+Initial code and verification by OpenAI Codex at the request of the repository owner.
+All samples are synthetic. No company or upstream project endorses this work.
+
+planning/solver.py is adapted from Google OR-Tools minimal_jobshop_sat.py.
+Copyright 2010-2025 Google LLC. Apache License, Version 2.0. See LICENSE.
+Modifications: JSON input, downtime windows, priority-weighted tardiness,
+deterministic FIFO comparison, run bounds and independent feasibility checks.
+Source: https://github.com/google/or-tools/blob/253e3fb025737dff3fce60df7107b561b47f3970/ortools/sat/samples/minimal_jobshop_sat.py
+
+Other named projects are dependencies or conceptual references, documented in SOURCES.md.
+No upstream data, logos or alternative-licensed applications are bundled.

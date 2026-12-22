@@ -1,0 +1,166 @@
+{
+  "provenance": "Synthetic fixtures only. Initial implementation and tests by OpenAI Codex.",
+  "delivery": {
+    "day": 32,
+    "total": {
+      "on_time": 167,
+      "late": 37,
+      "partial": 18,
+      "missing": 8,
+      "orders": 230,
+      "gap": 731,
+      "rate": 72.6
+    },
+    "events": 509,
+    "depots": {
+      "GZ": {
+        "on_time": 51,
+        "late": 18,
+        "partial": 6,
+        "missing": 2,
+        "orders": 77,
+        "gap": 284,
+        "rate": 66.2
+      },
+      "FS": {
+        "on_time": 56,
+        "late": 12,
+        "partial": 6,
+        "missing": 3,
+        "orders": 77,
+        "gap": 286,
+        "rate": 72.7
+      },
+      "SZ": {
+        "on_time": 60,
+        "late": 7,
+        "partial": 6,
+        "missing": 3,
+        "orders": 76,
+        "gap": 161,
+        "rate": 78.9
+      }
+    }
+  },
+  "planning": {
+    "status": "OPTIMAL",
+    "baseline": {
+      "span": 110,
+      "delay": {
+        "WO-41": 8,
+        "WO-42": 3,
+        "WO-43": 61,
+        "WO-44": 42,
+        "WO-45": 40
+      },
+      "weighted": 459,
+      "on_time": 0
+    },
+    "optimized": {
+      "span": 83,
+      "delay": {
+        "WO-41": 8,
+        "WO-42": 3,
+        "WO-43": 0,
+        "WO-44": 0,
+        "WO-45": 0
+      },
+      "weighted": 11,
+      "on_time": 3
+    }
+  },
+  "quality": {
+    "train": 1100,
+    "validation": 350,
+    "holdout": 350,
+    "seed": 2028,
+    "positive": 44,
+    "ap": 0.3964,
+    "baseline": {
+      "threshold": 0.5,
+      "tp": 2,
+      "tn": 305,
+      "fp": 1,
+      "fn": 42,
+      "flagged": 3,
+      "precision": 0.6667,
+      "recall": 0.0455,
+      "cost": 211
+    },
+    "chosen": {
+      "threshold": 0.14,
+      "tp": 30,
+      "tn": 237,
+      "fp": 69,
+      "fn": 14,
+      "flagged": 99,
+      "precision": 0.303,
+      "recall": 0.6818,
+      "cost": 139
+    },
+    "importance": [
+      {
+        "name": "尺寸偏差",
+        "drop": 0.2484
+      },
+      {
+        "name": "振动强度",
+        "drop": 0.1988
+      },
+      {
+        "name": "相对湿度",
+        "drop": 0.0301
+      },
+      {
+        "name": "节拍偏差",
+        "drop": 0.0244
+      },
+      {
+        "name": "累计工时",
+        "drop": 0.0035
+      }
+    ]
+  },
+  "routing": [
+    {
+      "query": "查看批次的异常信号",
+      "intent": "quality",
+      "engine": "tfidf",
+      "trace": [
+        "route",
+        "score_lot",
+        "compose"
+      ]
+    },
+    {
+      "query": "到期订单缺口",
+      "intent": "delivery",
+      "engine": "tfidf",
+      "trace": [
+        "route",
+        "read_otif",
+        "compose"
+      ]
+    },
+    {
+      "query": "复检和交付缺口",
+      "intent": "both",
+      "engine": "tfidf",
+      "trace": [
+        "route",
+        "score_lot",
+        "read_otif",
+        "compose"
+      ]
+    },
+    {
+      "query": "今天天气",
+      "intent": "unknown",
+      "engine": "tfidf",
+      "trace": [
+        "route",
+        "compose"
+      ]
+    }
+  ]
+}

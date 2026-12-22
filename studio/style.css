@@ -1,0 +1,52 @@
+*{box-sizing:border-box}
+:root{--bg:#f4f5f0;--ink:#1b302f;--sub:#566966;--green:#135f55;--edge:#dce3dd;--white:#fff;--orange:#b75220}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;margin:0;font-variant-numeric:tabular-nums}
+header{background:#fff;border-bottom:1px solid var(--edge)}
+main,.mast{width:min(1140px,92%);margin:auto}
+.row,footer,.controls,.switch,.legend{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.mast{min-height:76px}a{color:var(--green);text-decoration:none}
+.brand{color:var(--ink);font-weight:720;letter-spacing:-.5px;font-size:19px;display:flex;align-items:center;gap:12px}
+nav{display:flex;gap:32px}nav a{padding:26px 3px 22px;border-bottom:3px solid transparent;color:var(--sub);font-weight:600}
+nav a.on,nav a:hover{border-bottom-color:var(--green);color:var(--green)}
+.tag,.chip{font-size:12px;color:var(--green);background:#e5f3e8;border-radius:6px;padding:5px 10px;font-weight:600}
+.heading{margin:35px 0 23px;align-items:flex-end}small,.label,th{font-size:13px;color:var(--sub);font-weight:530}
+small{font-family:Consolas,monospace;font-size:12px;font-weight:600;letter-spacing:1.9px;color:var(--green)}
+h1,h2,h3,p{margin:0}h1{font-size:33px;letter-spacing:-.6px;margin:3px 0 4px}h2{font-size:18px;font-weight:680}h3{font-size:15px}
+p{color:var(--sub);font-size:14px}label{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:9px}
+button,select,input,.btn,textarea{font:inherit;background:white;border:1px solid #cbd7d1;color:var(--ink);border-radius:8px;padding:9px 15px;max-width:100%;min-width:0}
+button,select,.btn{cursor:pointer}button,.btn{font-size:14px;font-weight:600;white-space:nowrap}button:hover,.btn:hover,select:hover{border-color:var(--green)}
+button.primary,.btn{background:var(--green);color:white;border:1px solid var(--green)}button.primary:hover,.btn:hover{background:#0a4942}
+:focus-visible{outline:3px solid #df983b;outline-offset:2px}
+button:disabled{opacity:.55;cursor:wait}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:17px}
+.card,article{background:#fff;border:1px solid var(--edge);border-radius:14px;padding:22px 24px}
+.card{padding:18px 22px}.card:first-child{background:#133f3c;border-color:#133f3c;color:white}
+.card:first-child .label,.card:first-child p{color:#c0d8d2}
+.card strong{display:block;font-size:32px;line-height:1.35;letter-spacing:-.8px;margin:6px 0}
+.card p{font-size:13px}.grid{display:grid;grid-template-columns:1.75fr 1fr;gap:16px;align-items:start}
+article{margin-bottom:16px;min-width:0}article p{margin-top:5px}.switch{border-radius:8px;background:#f0f4f1;padding:3px;gap:2px}
+.switch button{border:none;border-radius:6px;background:transparent;font-size:13px;padding:6px 14px;color:var(--sub)}
+.switch .on{background:#fff;color:var(--green);box-shadow:0 1px 4px #07362a1a}
+.chart{margin-top:22px}.axis,.lane{display:flex;align-items:center;padding:7px 0;font-size:13px}
+.lane{border-top:1px solid #e6ebe6;padding:16px 0}.lane b,.axis b{width:53px;font-size:14px}.ticks,.track{position:relative;flex:1}
+.ticks{display:flex;justify-content:space-between;font:12px Consolas,monospace;color:#607573}
+.track{background:repeating-linear-gradient(90deg,#eef2ee,#eef2ee 1px,transparent 1px,transparent 20%);height:43px}
+.slot{position:absolute;inset-block:0;border-radius:5px;border:1px solid white;display:flex;align-items:center;justify-content:center;font:600 12px Consolas,monospace;overflow:hidden}
+.down{background:repeating-linear-gradient(135deg,#f4f3ef,#f4f3ef 4px,#dadad5 4px,#dadad5 6px);color:#33403e}
+.legend{justify-content:flex-start;flex-wrap:wrap;gap:10px 17px;margin:13px 0 6px;font-size:12px;color:var(--sub)}
+.dot{display:inline-block;width:11px;height:11px;vertical-align:-1px;margin-right:5px;border-radius:3px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;white-space:nowrap}
+td,th{padding:11px 7px;border-bottom:1px solid #e8ece9;text-align:right}td:first-child,th:first-child{text-align:left;padding-left:0}
+tr:last-child td{border-bottom:0}th{font-weight:550}td b{font-weight:620}
+.ok{color:#14795f}.warn{color:var(--orange)}.muted{color:var(--sub)}.scroll{overflow:auto;margin:14px 0 0}
+.note{background:#ebf4ef;border-radius:10px;padding:14px 17px;margin-top:12px;font-size:14px;color:#254e47}
+.bar{height:10px;background:#eef2eb;border-radius:7px;overflow:hidden;margin:8px 0 17px}.fill{background:#1b7b6b;height:100%;border-radius:7px}
+.flexstart{align-items:start}.stack{display:grid;gap:16px}.stack label{align-items:stretch;flex-direction:column;gap:5px}.stack input,.stack select,.stack textarea{font-size:15px;color:var(--ink)}
+.stack textarea{resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:10px}.cardhead{margin-bottom:17px}
+#message:not(:empty){border-radius:10px;padding:12px 16px;background:#fff2d4;color:#774620;margin:12px 0}
+.review{border-top:1px solid var(--edge);padding:16px 0;overflow-wrap:anywhere}.review:first-of-type{margin-top:12px}.review:last-child{padding-bottom:0}.chip{white-space:nowrap}
+.review p{margin:9px 0}.trace{font:12px/1.8 Consolas,monospace;color:var(--sub);overflow-wrap:anywhere}
+footer{font-size:13px;padding:6px 0 24px;color:var(--sub)}a:hover{text-decoration:underline}nav a:hover,.brand:hover{text-decoration:none}
+details{margin-top:12px}summary{color:var(--green);cursor:pointer}
+@media(max-width:950px){.mast{flex-wrap:wrap;gap:8px;padding:13px 0 0}nav{order:3;width:100%;gap:20px;justify-content:space-around}nav a{padding:8px 1px}.grid{grid-template-columns:1fr;gap:0}.heading{align-items:flex-start;flex-direction:column}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.heading{margin-top:23px}.mast,main{width:94%}h1{font-size:27px}.card,article{padding:15px}.card strong{font-size:25px}.cards{gap:9px}.controls,.row{flex-wrap:wrap}.legend{gap:6px}.lane b,.axis b{width:40px;font-size:13px}.slot{font-size:10px}.track{height:36px}nav{font-size:14px;gap:5px}footer{flex-wrap:wrap;gap:4px}.controls{gap:9px}.controls label{flex-wrap:wrap}.label{font-size:12px}.stack input{min-width:0}.brand{font-size:17px}.review .row{gap:6px}#view>article{margin-bottom:10px}}
