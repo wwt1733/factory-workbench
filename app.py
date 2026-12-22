@@ -6,7 +6,7 @@ from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
-from fastapi.responses import Response
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -51,6 +51,13 @@ def solve(scenario: Scenario):
         return compare(scenario)
     except TimeoutError as ex:
         raise HTTPException(503, str(ex)) from ex
+
+
+@app.get("/api/stock-replay")
+def stock_replay():
+    return FileResponse(
+        Path(__file__).with_name("ledger") / "replay.json", media_type="application/json"
+    )
 
 
 @app.get("/api/quality")

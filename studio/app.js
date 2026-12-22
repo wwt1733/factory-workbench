@@ -161,8 +161,50 @@ async function review(n){
     }catch(err){if(n===req)errored(err);}finally{btn.disabled=false;}
   };
 }
+let timeline, step=1;
+const COMMENTS=[
+ '业务日为 2027-01-01。当天失效的 L-00 和被冻结的 L-01 都不能发料。可用的 30 件来自后面三个批次。',
+ '两个批次的到期日相同，按编号先从 L-02 取 7 件，再从 L-03 取 2 件。库内可用量从 30 件降到 21 件。',
+ '相同物料、单号、业务日和数量再次到达。服务返回原回执，没有再次扣减。',
+ 'D-71 已绑定 9 件。用相同单号改为 8 件会收到冲突响应，原记录仍然有效。',
+ '现有 21 件，D-72 需要 22 件。分批扣减后仍差 1 件，整笔事务回滚，每个批次余额都保持不变。',
+ '按 D-71 记录的两笔明细退回 L-02 和 L-03。单据保留，状态改为已释放。',
+ '第二次释放仍然返回已释放的回执。没有重复入账，可用量保持 30 件。',
+ '旧请求晚到。服务保留原回执的已释放状态，不重新占用已退回的物料。'
+];
+function drawStock(){
+ const data=timeline[step], prev=timeline[Math.max(0,step-1)], receipt=data.result;
+ const rows=data.lots.map((r,i)=>{
+   const status=r.hold?'冻结':r.expiry<='2027-01-01'?'已失效':r.available?'可分配':'已用完';
+   const delta=r.available-prev.lots[i].available;
+   return [esc(r.batch),esc(r.expiry),status,r.available,delta?'<b class="'+(delta>0?'ok':'warn')+'">'+(delta>0?'+':'')+delta+'</b>':'—'];
+ });
+ const state=step===0?'尚未创建':step<5?'已预留':'已释放';
+ const diff=data.eligible-prev.eligible;
+ const choices=timeline.map((s,i)=>'<button type="button" data-step="'+i+'" aria-pressed="'+(step===i)+'" class="'+(step===i?'primary':'')+'">'+(i+1)+'　'+esc(s.title)+'</button>').join('');
+ const lines=receipt?.allocations||[];
+ const ticket=receipt?.ticket||data.request?.ticket||'RESIN';
+ const action=(data.path?'POST':'GET')+' /api/stock/RESIN'+data.path;
+ const response=JSON.stringify({request:data.request,response:receipt||data.lots},null,2);
+ $('#view').innerHTML=cards([['可分配库存',data.eligible+' 件','已扣除已失效与冻结批次'],['本步变动',(diff>0?'+':'')+diff+' 件','相对于时间线的上一步'],['单据 D-71',state,'业务日 2027-01-01'],['HTTP 响应',data.status,data.status===409?'冲突，本次操作未生效':'服务正常返回']])+
+ '<article><div class="row"><h2>预留单的完整过程</h2><span class="chip">第 '+(step+1)+' / 8 步</span></div><div class="scenario">'+choices+'</div><div class="note" id="stocknote">'+COMMENTS[step]+'</div></article>'+
+ '<div class="grid"><article><h2>物料 RESIN 的批次余额</h2><p>先按失效日期排序，再按批次号分配。余额包含不可用的批次。</p>'+table(['批次','失效日','状态','余额','变动'],rows)+'</article>'+
+ '<article><div class="row"><h2>'+esc(ticket)+' 的响应</h2><span class="chip">Java / H2</span></div>'+
+ (lines.length?table(['分配记录','原预留数量'],lines.map(l=>[esc(l.batch),l.units+' 件'])):'<p>'+(receipt?.error?esc(receipt.error):'初始查询按批次返回余额。')+'</p>')+
+ '<p class="trace">'+esc(action)+'</p><details><summary>查看请求与响应</summary><pre>'+esc(response)+'</pre></details></article></div>'+
+ '<p>这组结果由独立的 Spring Boot 服务按顺序执行并记录。切换步骤只查看快照，不改动你的库存。</p>';
+ document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{
+   step=Number(b.dataset.step);drawStock();document.querySelector('[data-step="'+step+'"]').focus({preventScroll:true});
+ });
+}
+async function stock(n){
+  header(5,'INVENTORY','库存预留','查看一张跨批次领料单如何处理重复提交、余量不足和释放。','<span class="tag">Java 接口实测回放</span>');
+  timeline=timeline||OFF?.stock||await api('stock-replay');
+  if(n===req)drawStock();
+}
+
 async function load(){
-  const n=++req, views={plan,delivery,quality,review};
+  const n=++req, views={plan,delivery,quality,review,stock};
   let key=location.hash.slice(1);
   if(!Object.hasOwn(views,key))key='plan';
   document.querySelectorAll('nav a').forEach(a=>{a.classList.toggle('on',a.hash==='#'+key);if(a.classList.contains('on'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});

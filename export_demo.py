@@ -17,6 +17,7 @@ def build():
     data = {
         "plans": {},
         "quality": experiment(),
+        "stock": json.loads((Path(__file__).with_name("ledger") / "replay.json").read_text("utf8")),
         "orders": {},
         "csv": {},
         "answers": {},

@@ -77,6 +77,10 @@ def walk(browser, url, path, mobile):
     page.locator('nav a[href="#quality"]').click()
     expect(page.locator("[data-id]")).to_have_count(6)
     snap("quality")
+    if mobile:
+        page.set_viewport_size({"width": 320, "height": 760})
+        assert page.evaluate("document.documentElement.scrollWidth<=window.innerWidth")
+        page.set_viewport_size({"width": 390, "height": 844})
     wanted = page.locator("[data-id]").first.get_attribute("data-id")
     page.locator("[data-id]").first.click()
     expect(page.locator("#batch")).to_have_value(wanted)
@@ -92,6 +96,26 @@ def walk(browser, url, path, mobile):
         expect(page.locator(".review")).to_have_count(0)
     else:
         expect(page.locator(".review").first).to_contain_text("等待二次抽检")
+    page.locator('nav a[href="#stock"]').click()
+    expect(page.locator("[data-step]")).to_have_count(8)
+    expect(page.locator(".card strong").first).to_have_text("21 件")
+    snap("stock")
+    for i, amount, status in [
+        (0, 30, 200),
+        (1, 21, 200),
+        (2, 21, 200),
+        (3, 21, 409),
+        (4, 21, 409),
+        (5, 30, 200),
+        (6, 30, 200),
+        (7, 30, 200),
+    ]:
+        page.locator(f'[data-step="{i}"]').click()
+        expect(page.locator(".card strong").first).to_have_text(f"{amount} 件")
+        expect(page.locator(".card strong").last).to_have_text(str(status))
+    expect(page.locator("#stocknote")).to_contain_text("已释放")
+    page.locator("summary").click()
+    expect(page.locator("pre")).to_contain_text('"cancelled": true')
     assert not errors, errors
     page.close()
     print("PASS", "replay" if offline else "server", "mobile" if mobile else "desktop", flush=True)

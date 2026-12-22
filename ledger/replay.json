@@ -1,0 +1,426 @@
+[
+  {
+    "title": "初始库存",
+    "path": "",
+    "request": null,
+    "status": 200,
+    "result": null,
+    "lots": [
+      {
+        "batch": "L-00",
+        "expiry": "2027-01-01",
+        "available": 30,
+        "hold": false
+      },
+      {
+        "batch": "L-01",
+        "expiry": "2027-01-03",
+        "available": 12,
+        "hold": true
+      },
+      {
+        "batch": "L-02",
+        "expiry": "2027-02-12",
+        "available": 7,
+        "hold": false
+      },
+      {
+        "batch": "L-03",
+        "expiry": "2027-02-12",
+        "available": 10,
+        "hold": false
+      },
+      {
+        "batch": "L-04",
+        "expiry": "2027-03-01",
+        "available": 13,
+        "hold": false
+      }
+    ],
+    "eligible": 30
+  },
+  {
+    "title": "预留 9 件",
+    "path": "/reservations",
+    "request": {
+      "ticket": "D-71",
+      "day": "2027-01-01",
+      "quantity": 9
+    },
+    "status": 200,
+    "result": {
+      "sku": "RESIN",
+      "ticket": "D-71",
+      "quantity": 9,
+      "day": "2027-01-01",
+      "cancelled": false,
+      "allocations": [
+        {
+          "batch": "L-02",
+          "units": 7
+        },
+        {
+          "batch": "L-03",
+          "units": 2
+        }
+      ]
+    },
+    "lots": [
+      {
+        "batch": "L-00",
+        "expiry": "2027-01-01",
+        "available": 30,
+        "hold": false
+      },
+      {
+        "batch": "L-01",
+        "expiry": "2027-01-03",
+        "available": 12,
+        "hold": true
+      },
+      {
+        "batch": "L-02",
+        "expiry": "2027-02-12",
+        "available": 0,
+        "hold": false
+      },
+      {
+        "batch": "L-03",
+        "expiry": "2027-02-12",
+        "available": 8,
+        "hold": false
+      },
+      {
+        "batch": "L-04",
+        "expiry": "2027-03-01",
+        "available": 13,
+        "hold": false
+      }
+    ],
+    "eligible": 21
+  },
+  {
+    "title": "原单重试",
+    "path": "/reservations",
+    "request": {
+      "ticket": "D-71",
+      "day": "2027-01-01",
+      "quantity": 9
+    },
+    "status": 200,
+    "result": {
+      "sku": "RESIN",
+      "ticket": "D-71",
+      "quantity": 9,
+      "day": "2027-01-01",
+      "cancelled": false,
+      "allocations": [
+        {
+          "batch": "L-02",
+          "units": 7
+        },
+        {
+          "batch": "L-03",
+          "units": 2
+        }
+      ]
+    },
+    "lots": [
+      {
+        "batch": "L-00",
+        "expiry": "2027-01-01",
+        "available": 30,
+        "hold": false
+      },
+      {
+        "batch": "L-01",
+        "expiry": "2027-01-03",
+        "available": 12,
+        "hold": true
+      },
+      {
+        "batch": "L-02",
+        "expiry": "2027-02-12",
+        "available": 0,
+        "hold": false
+      },
+      {
+        "batch": "L-03",
+        "expiry": "2027-02-12",
+        "available": 8,
+        "hold": false
+      },
+      {
+        "batch": "L-04",
+        "expiry": "2027-03-01",
+        "available": 13,
+        "hold": false
+      }
+    ],
+    "eligible": 21
+  },
+  {
+    "title": "改为 8 件",
+    "path": "/reservations",
+    "request": {
+      "ticket": "D-71",
+      "day": "2027-01-01",
+      "quantity": 8
+    },
+    "status": 409,
+    "result": {
+      "error": "Ticket already bound to a different request"
+    },
+    "lots": [
+      {
+        "batch": "L-00",
+        "expiry": "2027-01-01",
+        "available": 30,
+        "hold": false
+      },
+      {
+        "batch": "L-01",
+        "expiry": "2027-01-03",
+        "available": 12,
+        "hold": true
+      },
+      {
+        "batch": "L-02",
+        "expiry": "2027-02-12",
+        "available": 0,
+        "hold": false
+      },
+      {
+        "batch": "L-03",
+        "expiry": "2027-02-12",
+        "available": 8,
+        "hold": false
+      },
+      {
+        "batch": "L-04",
+        "expiry": "2027-03-01",
+        "available": 13,
+        "hold": false
+      }
+    ],
+    "eligible": 21
+  },
+  {
+    "title": "另单要 22 件",
+    "path": "/reservations",
+    "request": {
+      "ticket": "D-72",
+      "day": "2027-01-01",
+      "quantity": 22
+    },
+    "status": 409,
+    "result": {
+      "error": "Insufficient eligible stock"
+    },
+    "lots": [
+      {
+        "batch": "L-00",
+        "expiry": "2027-01-01",
+        "available": 30,
+        "hold": false
+      },
+      {
+        "batch": "L-01",
+        "expiry": "2027-01-03",
+        "available": 12,
+        "hold": true
+      },
+      {
+        "batch": "L-02",
+        "expiry": "2027-02-12",
+        "available": 0,
+        "hold": false
+      },
+      {
+        "batch": "L-03",
+        "expiry": "2027-02-12",
+        "available": 8,
+        "hold": false
+      },
+      {
+        "batch": "L-04",
+        "expiry": "2027-03-01",
+        "available": 13,
+        "hold": false
+      }
+    ],
+    "eligible": 21
+  },
+  {
+    "title": "释放原单",
+    "path": "/reservations/D-71/release",
+    "request": {},
+    "status": 200,
+    "result": {
+      "sku": "RESIN",
+      "ticket": "D-71",
+      "quantity": 9,
+      "day": "2027-01-01",
+      "cancelled": true,
+      "allocations": [
+        {
+          "batch": "L-02",
+          "units": 7
+        },
+        {
+          "batch": "L-03",
+          "units": 2
+        }
+      ]
+    },
+    "lots": [
+      {
+        "batch": "L-00",
+        "expiry": "2027-01-01",
+        "available": 30,
+        "hold": false
+      },
+      {
+        "batch": "L-01",
+        "expiry": "2027-01-03",
+        "available": 12,
+        "hold": true
+      },
+      {
+        "batch": "L-02",
+        "expiry": "2027-02-12",
+        "available": 7,
+        "hold": false
+      },
+      {
+        "batch": "L-03",
+        "expiry": "2027-02-12",
+        "available": 10,
+        "hold": false
+      },
+      {
+        "batch": "L-04",
+        "expiry": "2027-03-01",
+        "available": 13,
+        "hold": false
+      }
+    ],
+    "eligible": 30
+  },
+  {
+    "title": "重复释放",
+    "path": "/reservations/D-71/release",
+    "request": {},
+    "status": 200,
+    "result": {
+      "sku": "RESIN",
+      "ticket": "D-71",
+      "quantity": 9,
+      "day": "2027-01-01",
+      "cancelled": true,
+      "allocations": [
+        {
+          "batch": "L-02",
+          "units": 7
+        },
+        {
+          "batch": "L-03",
+          "units": 2
+        }
+      ]
+    },
+    "lots": [
+      {
+        "batch": "L-00",
+        "expiry": "2027-01-01",
+        "available": 30,
+        "hold": false
+      },
+      {
+        "batch": "L-01",
+        "expiry": "2027-01-03",
+        "available": 12,
+        "hold": true
+      },
+      {
+        "batch": "L-02",
+        "expiry": "2027-02-12",
+        "available": 7,
+        "hold": false
+      },
+      {
+        "batch": "L-03",
+        "expiry": "2027-02-12",
+        "available": 10,
+        "hold": false
+      },
+      {
+        "batch": "L-04",
+        "expiry": "2027-03-01",
+        "available": 13,
+        "hold": false
+      }
+    ],
+    "eligible": 30
+  },
+  {
+    "title": "旧请求重放",
+    "path": "/reservations",
+    "request": {
+      "ticket": "D-71",
+      "day": "2027-01-01",
+      "quantity": 9
+    },
+    "status": 200,
+    "result": {
+      "sku": "RESIN",
+      "ticket": "D-71",
+      "quantity": 9,
+      "day": "2027-01-01",
+      "cancelled": true,
+      "allocations": [
+        {
+          "batch": "L-02",
+          "units": 7
+        },
+        {
+          "batch": "L-03",
+          "units": 2
+        }
+      ]
+    },
+    "lots": [
+      {
+        "batch": "L-00",
+        "expiry": "2027-01-01",
+        "available": 30,
+        "hold": false
+      },
+      {
+        "batch": "L-01",
+        "expiry": "2027-01-03",
+        "available": 12,
+        "hold": true
+      },
+      {
+        "batch": "L-02",
+        "expiry": "2027-02-12",
+        "available": 7,
+        "hold": false
+      },
+      {
+        "batch": "L-03",
+        "expiry": "2027-02-12",
+        "available": 10,
+        "hold": false
+      },
+      {
+        "batch": "L-04",
+        "expiry": "2027-03-01",
+        "available": 13,
+        "hold": false
+      }
+    ],
+    "eligible": 30
+  }
+]

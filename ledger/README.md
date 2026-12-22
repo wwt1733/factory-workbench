@@ -26,3 +26,27 @@ PowerShell 可直接使用 [演示脚本](example.ps1)。预期先分配 L-02 �
 [LedgerTest](src/test/java/dev/workbench/ledger/LedgerTest.java) 单独初始化 24 件合格库存、20 件过期库存及 10 件冻结库存。8 个线程并发提交 40 个独立单号，只允许成功 24 个。重置后改用相同票号，40 个请求均得到回执，仅扣 1 件。[ApiTest](src/test/java/dev/workbench/ledger/ApiTest.java) 在随机本地端口上验证 HTTP 语义。
 
 架构参考 [Spring PetClinic](https://github.com/spring-projects/spring-petclinic) 的 Spring 分层与测试组织方式，库存和事务逻辑重新实现。未引入其业务代码。当前验证仅覆盖单实例 H2，不推断生产系统吞吐量。
+
+## 核对库存回放
+
+工作台的“库存预留”页面可逐步检查[样例快照](replay.json)。它使用真实本机接口记录的合成数据，切换步骤时不发送新预留请求。[查看截图](../docs/stock.png) 或 [下载离线演示](https://github.com/wwt1733/factory-workbench/raw/refs/heads/main/docs/demo.html)。
+
+在仓库根目录运行以下命令即可验证回放是否仍与 Java 服务一致。录制工具启动独立进程，绑定临时本机端口，使用全新的 H2 数据库。执行完毕后自动关闭该进程。
+
+```sh
+mvn -f ledger/pom.xml package
+python ledger/capture.py --check
+```
+
+移除 `--check` 将重新录制。更新后运行 `python export_demo.py docs/demo.html` 以更新离线文件。演示库与并发测试的初始数量不同，演示库有 30 件可以分配，测试库为 24 件。
+
+| 录制动作 | HTTP | 可分配库存 | 检查点 |
+| --- | ---: | ---: | --- |
+| 初始查询 | 200 | 30 | 两个不可用批次被排除 |
+| D-71 预留 9 件 | 200 | 21 | 从 L-02 与 L-03 分配 7 件和 2 件 |
+| 重放相同请求 | 200 | 21 | 回执相同 |
+| 同一单号改为 8 件 | 409 | 21 | 保留原单 |
+| D-72 预留 22 件 | 409 | 21 | 逐批余额无变化 |
+| 释放 D-71 | 200 | 30 | 分配明细仍可查 |
+| 重复释放 | 200 | 30 | 未重复增加库存 |
+| 重试最初请求 | 200 | 30 | 原回执仍为已释放 |
